@@ -1,7 +1,7 @@
 // Locket Remote Config Rewrite — FULL UNLOCK + REMOTE INJECT
 // Đảo thứ tự: AI 3D → Photobooth → Frames → mặc định
 // Xoá prompt filter mặc định, giữ prompt ID cho AI
-// Remote: camera_roll, camera_roll_preview, video sound, gold badge, dm camera
+// Remote: camera_roll, camera_roll_preview, video sound, gold badge, dm camera, photo reply
 // ============================================================
 
 var ua = (typeof $request !== "undefined" && $request && $request.headers) ? ($request.headers["User-Agent"] || $request.headers["user-agent"] || "") : "";
@@ -22,9 +22,42 @@ obj.entries = obj.entries || {};
 obj.entries.cache_ttl_seconds = "0";
 obj.entries.client_cache_ttl_sec = "0";
 
+var PHOTO_REPLY_GATES = {
+    direct_message_camera: "enabled",
+    directMessageCamera: "enabled",
+    dm_camera: "enabled",
+    dmCamera: "enabled",
+    chat_camera: "enabled",
+    chatCamera: "enabled",
+    photo_reply: "enabled",
+    photoReply: "enabled",
+    reply_photo: "enabled",
+    replyPhoto: "enabled",
+    reply_moment_photo: "enabled",
+    replyMomentPhoto: "enabled",
+    moment_photo_reply: "enabled",
+    messages_integration: "enabled",
+    conversations_enabled: "enabled"
+};
+
+var PHOTO_REPLY_UPSELL_OFF = {
+    direct_message_camera: false,
+    directMessageCamera: false,
+    dm_camera: false,
+    dmCamera: false,
+    chat_camera: false,
+    chatCamera: false,
+    photo_reply: false,
+    photoReply: false,
+    reply_photo: false,
+    replyPhoto: false,
+    reply_moment_photo: false,
+    replyMomentPhoto: false
+};
+
 // 1. FEATURE GATES, PAYWALL, CỜ GOLD
 Object.assign(obj.entries, {
-    feature_gates: JSON.stringify({
+    feature_gates: JSON.stringify(Object.assign({
         app_icon_picker: "enabled", camera_roll: "enabled", camera_roll_video: "enabled",
         camera_roll_video_30s: "enabled", camera_roll_video_upload: "enabled",
         camera_roll_video_upload_30s: "enabled", camera_roll_longer_video: "enabled",
@@ -52,18 +85,15 @@ Object.assign(obj.entries, {
         holiday_effects: "enabled", holiday_filters: "enabled",
         holiday_filter: "enabled", ar_filters: "enabled",
         face_filters: "enabled", profile_cover: "enabled",
-        profile_cover_photo: "enabled", profile_customization: "enabled",
-        direct_message_camera: "enabled", photo_reply: "enabled",
-        reply_moment_photo: "enabled", chat_camera: "enabled", dm_camera: "enabled"
-    }),
-    upsell_features: JSON.stringify({
+        profile_cover_photo: "enabled", profile_customization: "enabled"
+    }, PHOTO_REPLY_GATES)),
+    upsell_features: JSON.stringify(Object.assign({
         app_icon_picker: false, camera_roll: false, camera_theme: false,
         locket_views: false, remove_ads: false, custom_widget_frames: false,
         filter: false, filters: false, camera_filter: false, camera_filters: false,
         holiday_filter: false, holiday_filters: false, holiday_effects: false,
-        ai_filter: false, ai_filters: false,
-        direct_message_camera: false, photo_reply: false, reply_moment_photo: false
-    }),
+        ai_filter: false, ai_filters: false
+    }, PHOTO_REPLY_UPSELL_OFF)),
     paywall_presentation_config: JSON.stringify({
         uid: "paywall_testflight", onboarding: false, after_sent_moment: false,
         after_moment: false, after_capture: false, on_foreground: false,
@@ -147,7 +177,7 @@ obj.entries.camera_roll = JSON.stringify({
     flash_button: true
 });
 
-// 2A. CAMERA FILTER + CAMERA STYLES REMOTE FLAGS
+// 2A. CAMERA FILTER + CAMERA STYLES + PHOTO REPLY REMOTE FLAGS
 var cameraFeatureGates = {};
 try {
     cameraFeatureGates = JSON.parse(obj.entries.feature_gates || "{}");
@@ -165,7 +195,7 @@ Object.assign(cameraFeatureGates, {
     cameraViewfinderControls: "enabled",
     camera_theme: "enabled",
     cameraTheme: "enabled"
-});
+}, PHOTO_REPLY_GATES);
 obj.entries.feature_gates = JSON.stringify(cameraFeatureGates);
 
 var cameraFeatureGateOverrides = {};
@@ -182,7 +212,15 @@ Object.assign(cameraFeatureGateOverrides, {
     cameraViewfinderControls: true,
     camera_viewfinder_controls: true,
     cameraTheme: true,
-    camera_theme: true
+    camera_theme: true,
+    direct_message_camera: true,
+    directMessageCamera: true,
+    dm_camera: true,
+    chat_camera: true,
+    photo_reply: true,
+    photoReply: true,
+    reply_photo: true,
+    reply_moment_photo: true
 });
 obj.entries.feature_gates_override = JSON.stringify(cameraFeatureGateOverrides);
 
@@ -252,8 +290,15 @@ Object.assign(obj.entries, {
     profile_gold_badge: "enabled", profile_gold_card: "enabled",
     gold_membership_card: "enabled", gold_card: "enabled",
     profile_badge_visible: "enabled", gold_badge_profile_menu: "enabled",
-    // Remote: reply / DM camera
+    // Remote: reply / photo reply / DM camera
     reply_prototype_enabled: "true",
+    photo_reply_enabled: "true",
+    photoReplyEnabled: "true",
+    reply_photo_enabled: "true",
+    reply_moment_photo_enabled: "true",
+    direct_message_camera_enabled: "true",
+    dm_camera_enabled: "true",
+    chat_camera_enabled: "true",
     zoom_enabled: "true",
     upload_main: "false",
     upload_main_image_quality: "1.0", upload_main_image_size: "1440",
@@ -527,9 +572,9 @@ var customPhotoboothFilters = [
     { "uid": "khung_anh_o_kitty_v_sao", "id": "khung_anh_o_kitty_v_sao", "name": "Hello Kitty & Sao", "prompt": "khung_anh_o_kitty_v_sao", "productUrl": null, "colors": ["#780c23", "#a94770"], "captureButtonColors": ["#780c23", "#a94770"], "icon": { "url": "https://locket-vip.mhiep20077.workers.dev/assets/frames/khung_anh_o_kitty_v_sao.png", "iconUrl": "https://locket-vip.mhiep20077.workers.dev/assets/frames/khung_anh_o_kitty_v_sao.png", "remoteImage": "https://locket-vip.mhiep20077.workers.dev/assets/frames/khung_anh_o_kitty_v_sao.png", "sfSymbol": "heart.fill", "emoji": "" }, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://locket-vip.mhiep20077.workers.dev/assets/frames/khung_anh_o_kitty_v_sao.png", "overlayImageURL": "https://locket-vip.mhiep20077.workers.dev/assets/frames/khung_anh_o_kitty_v_sao.png", "imageUrl": "https://locket-vip.mhiep20077.workers.dev/assets/frames/khung_anh_o_kitty_v_sao.png", "iconUrl": "https://locket-vip.mhiep20077.workers.dev/assets/frames/khung_anh_o_kitty_v_sao.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout" },
     { "uid": "khung_xanh_v_tay_sao_v_ng", "id": "khung_xanh_v_tay_sao_v_ng", "name": "Sao Vàng Xanh", "prompt": "khung_xanh_v_tay_sao_v_ng", "productUrl": null, "colors": ["#6fb1d3", "#cdd64c"], "captureButtonColors": ["#6fb1d3", "#cdd64c"], "icon": { "url": "https://locket-vip.mhiep20077.workers.dev/assets/frames/khung_xanh_v_tay_sao_v_ng.png", "iconUrl": "https://locket-vip.mhiep20077.workers.dev/assets/frames/khung_xanh_v_tay_sao_v_ng.png", "remoteImage": "https://locket-vip.mhiep20077.workers.dev/assets/frames/khung_xanh_v_tay_sao_v_ng.png", "sfSymbol": "heart.fill", "emoji": "" }, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://locket-vip.mhiep20077.workers.dev/assets/frames/khung_xanh_v_tay_sao_v_ng.png", "overlayImageURL": "https://locket-vip.mhiep20077.workers.dev/assets/frames/khung_xanh_v_tay_sao_v_ng.png", "imageUrl": "https://locket-vip.mhiep20077.workers.dev/assets/frames/khung_xanh_v_tay_sao_v_ng.png", "iconUrl": "https://locket-vip.mhiep20077.workers.dev/assets/frames/khung_xanh_v_tay_sao_v_ng.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout" },
     { "uid": "sinh_nh_t_hello_kitty_ho_i_c", "id": "sinh_nh_t_hello_kitty_ho_i_c", "name": "Sinh Nhật Hello Kitty", "prompt": "sinh_nh_t_hello_kitty_ho_i_c", "productUrl": null, "colors": ["#FF758C", "#FF7EB3"], "captureButtonColors": ["#FF758C", "#FF7EB3"], "icon": { "url": "https://locket-vip.mhiep20077.workers.dev/assets/frames/sinh_nh_t_hello_kitty_ho_i_c.png", "iconUrl": "https://locket-vip.mhiep20077.workers.dev/assets/frames/sinh_nh_t_hello_kitty_ho_i_c.png", "remoteImage": "https://locket-vip.mhiep20077.workers.dev/assets/frames/sinh_nh_t_hello_kitty_ho_i_c.png", "sfSymbol": "heart.fill", "emoji": "" }, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://locket-vip.mhiep20077.workers.dev/assets/frames/sinh_nh_t_hello_kitty_ho_i_c.png", "overlayImageURL": "https://locket-vip.mhiep20077.workers.dev/assets/frames/sinh_nh_t_hello_kitty_ho_i_c.png", "imageUrl": "https://locket-vip.mhiep20077.workers.dev/assets/frames/sinh_nh_t_hello_kitty_ho_i_c.png", "iconUrl": "https://locket-vip.mhiep20077.workers.dev/assets/frames/sinh_nh_t_hello_kitty_ho_i_c.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout" },
-    { "uid": "pb_single_y2k_silver_holo", "id": "pb_single_y2k_silver_holo", "name": "Khung Y2K Silver Holo", "prompt": "pb_single_y2k_silver_holo", "productUrl": null, "colors": ["#C4B5FD", "#E0E7FF"], "captureButtonColors": ["#C4B5FD", "#E0E7FF"], "icon": { "url": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_y2k_silver_holo.png", "iconUrl": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_y2k_silver_holo.png", "remoteImage": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_y2k_silver_holo.png", "sfSymbol": "heart.fill", "emoji": "" }, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_y2k_silver_holo.png", "overlayImageURL": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_y2k_silver_holo.png", "imageUrl": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_y2k_silver_holo.png", "iconUrl": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_y2k_silver_holo.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout" },
-    { "uid": "pb_single_denim_ripped", "id": "pb_single_denim_ripped", "name": "Khung Denim Cá Tính", "prompt": "pb_single_denim_ripped", "productUrl": null, "colors": ["#38BDF8", "#93C5FD"], "captureButtonColors": ["#38BDF8", "#93C5FD"], "icon": { "url": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_denim_ripped.png", "iconUrl": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_denim_ripped.png", "remoteImage": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_denim_ripped.png", "sfSymbol": "heart.fill", "emoji": "" }, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_denim_ripped.png", "overlayImageURL": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_denim_ripped.png", "imageUrl": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_denim_ripped.png", "iconUrl": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_denim_ripped.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout" },
-    { "uid": "pb_single_film_nostalgia", "id": "pb_single_film_nostalgia", "name": "Khung Film Hoài Cổ", "prompt": "pb_single_film_nostalgia", "productUrl": null, "colors": ["#D6A36A", "#FDE68A"], "captureButtonColors": ["#D6A36A", "#FDE68A"], "icon": { "url": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_film_nostalgia.png", "iconUrl": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_film_nostalgia.png", "remoteImage": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_film_nostalgia.png", "sfSymbol": "heart.fill", "emoji": "" }, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_film_nostalgia.png", "overlayImageURL": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_film_nostalgia.png", "imageUrl": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_film_nostalgia.png", "iconUrl": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_film_nostalgia.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout" }
+    { "uid": "pb_single_y2k_silver_holo", "id": "pb_single_y2k_silver_holo", "name": "Khung Y2K Silver Holo", "prompt": "pb_single_y2k_silver_holo", "productUrl": null, "colors": ["#C4B5FD", "#E0E7FF"], "captureButtonColors": ["#C4B5FD", "#E0E7FF"], "icon": { "url": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_y2k_silver_holo.png", "iconUrl": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_y2k_silver_holo.png", "remoteImage": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_y2k_silver_holo.png", "sfSymbol": "square.grid.2x2", "emoji": "" }, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_y2k_silver_holo.png", "overlayImageURL": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_y2k_silver_holo.png", "imageUrl": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_y2k_silver_holo.png", "iconUrl": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_y2k_silver_holo.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout" },
+    { "uid": "pb_single_denim_ripped", "id": "pb_single_denim_ripped", "name": "Khung Denim Cá Tính", "prompt": "pb_single_denim_ripped", "productUrl": null, "colors": ["#38BDF8", "#93C5FD"], "captureButtonColors": ["#38BDF8", "#93C5FD"], "icon": { "url": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_denim_ripped.png", "iconUrl": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_denim_ripped.png", "remoteImage": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_denim_ripped.png", "sfSymbol": "square.grid.2x2", "emoji": "" }, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_denim_ripped.png", "overlayImageURL": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_denim_ripped.png", "imageUrl": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_denim_ripped.png", "iconUrl": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_denim_ripped.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout" },
+    { "uid": "pb_single_film_nostalgia", "id": "pb_single_film_nostalgia", "name": "Khung Film Hoài Cổ", "prompt": "pb_single_film_nostalgia", "productUrl": null, "colors": ["#D6A36A", "#FDE68A"], "captureButtonColors": ["#D6A36A", "#FDE68A"], "icon": { "url": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_film_nostalgia.png", "iconUrl": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_film_nostalgia.png", "remoteImage": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_film_nostalgia.png", "sfSymbol": "square.grid.2x2", "emoji": "" }, "textColor": "#FFFFFF", "style": "cutout", "overlay": true, "overlayImageUrl": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_film_nostalgia.png", "overlayImageURL": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_film_nostalgia.png", "imageUrl": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_film_nostalgia.png", "iconUrl": "https://locket-vip.mhiep20077.workers.dev/assets/frames/pb_single_film_nostalgia.png", "referenceImages": [], "requires_gold": false, "requiresGold": false, "is_gold": false, "isGold": false, "unlocked": true, "is_unlocked": true, "isUnlocked": true, "free": true, "allowsTryFilter": true, "allows_try_filter": true, "tryButtonEnabled": true, "try_button_enabled": true, "type": "normal", "filterType": "cutout" }
 ];
 
 // ============================================================
@@ -656,8 +701,53 @@ function hamVaForceOverride(entries) {
     entries["internal_camera_roll_video_upload_enabled"] = "true";
     entries["camera_roll_video_upload_enabled"] = "true";
 
-    // Remote inject: reply / DM camera
+    // Remote inject: photo reply / reply / DM camera
     entries["reply_prototype_enabled"] = "true";
+    entries["photo_reply_enabled"] = "true";
+    entries["photoReplyEnabled"] = "true";
+    entries["reply_photo_enabled"] = "true";
+    entries["reply_moment_photo_enabled"] = "true";
+    entries["direct_message_camera_enabled"] = "true";
+    entries["dm_camera_enabled"] = "true";
+    entries["chat_camera_enabled"] = "true";
+    entries["messages_integration"] = "true";
+    entries["conversations_enabled"] = "true";
+
+    var fg = {};
+    try {
+        fg = JSON.parse(entries["feature_gates"] || "{}");
+    } catch (e) {
+        fg = {};
+    }
+    Object.assign(fg, PHOTO_REPLY_GATES);
+    entries["feature_gates"] = JSON.stringify(fg);
+
+    var fgo = {};
+    try {
+        fgo = JSON.parse(entries["feature_gates_override"] || "{}");
+    } catch (e) {
+        fgo = {};
+    }
+    Object.assign(fgo, {
+        direct_message_camera: true,
+        directMessageCamera: true,
+        dm_camera: true,
+        chat_camera: true,
+        photo_reply: true,
+        photoReply: true,
+        reply_photo: true,
+        reply_moment_photo: true
+    });
+    entries["feature_gates_override"] = JSON.stringify(fgo);
+
+    var uf = {};
+    try {
+        uf = JSON.parse(entries["upsell_features"] || "{}");
+    } catch (e) {
+        uf = {};
+    }
+    Object.assign(uf, PHOTO_REPLY_UPSELL_OFF);
+    entries["upsell_features"] = JSON.stringify(uf);
 
     // Đảm bảo config filter không bị ghi đè
     entries["camera_filter_config"] = JSON.stringify(locketCameraFilterConfig);
