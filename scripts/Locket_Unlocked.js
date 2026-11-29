@@ -1,7 +1,7 @@
-// ============================================================
-// Locket Remote Config Rewrite — FULL UNLOCK (FIXED)
+// Locket Remote Config Rewrite — FULL UNLOCK + REMOTE INJECT
 // Đảo thứ tự: AI 3D → Photobooth → Frames → mặc định
 // Xoá prompt filter mặc định, giữ prompt ID cho AI
+// Remote: camera_roll, camera_roll_preview, video sound, gold badge, dm camera
 // ============================================================
 
 var ua = (typeof $request !== "undefined" && $request && $request.headers) ? ($request.headers["User-Agent"] || $request.headers["user-agent"] || "") : "";
@@ -52,14 +52,17 @@ Object.assign(obj.entries, {
         holiday_effects: "enabled", holiday_filters: "enabled",
         holiday_filter: "enabled", ar_filters: "enabled",
         face_filters: "enabled", profile_cover: "enabled",
-        profile_cover_photo: "enabled", profile_customization: "enabled"
+        profile_cover_photo: "enabled", profile_customization: "enabled",
+        direct_message_camera: "enabled", photo_reply: "enabled",
+        reply_moment_photo: "enabled", chat_camera: "enabled", dm_camera: "enabled"
     }),
     upsell_features: JSON.stringify({
         app_icon_picker: false, camera_roll: false, camera_theme: false,
         locket_views: false, remove_ads: false, custom_widget_frames: false,
         filter: false, filters: false, camera_filter: false, camera_filters: false,
         holiday_filter: false, holiday_filters: false, holiday_effects: false,
-        ai_filter: false, ai_filters: false
+        ai_filter: false, ai_filters: false,
+        direct_message_camera: false, photo_reply: false, reply_moment_photo: false
     }),
     paywall_presentation_config: JSON.stringify({
         uid: "paywall_testflight", onboarding: false, after_sent_moment: false,
@@ -81,17 +84,6 @@ Object.assign(obj.entries, {
     lunar_new_year_app_icon_enabled: "true",
     settings_instagram_url: "https://www.instagram.com/",
     settings_tiktok_url: "https://tiktok.com/"
-});
-
-// Gold badge / profile display flags
-Object.assign(obj.entries, {
-    gold_camera_themes: "enabled", profileBadge: "enabled",
-    gold_badge: "enabled", goldBadge: "enabled",
-    gold_since: "enabled", gold_since_badge: "enabled",
-    gold_member_since: "enabled", show_gold_since: "enabled",
-    profile_gold_badge: "enabled", profile_gold_card: "enabled",
-    gold_membership_card: "enabled", gold_card: "enabled",
-    profile_badge_visible: "enabled", gold_badge_profile_menu: "enabled"
 });
 
 Object.assign(obj.entries, {
@@ -152,20 +144,10 @@ obj.entries.camera_roll = JSON.stringify({
     camera_roll_video_max_duration: MY_VIDEO_DURATION,
     max_file_size: MAX_SIZE_BYTES, max_upload_bytes: MAX_SIZE_BYTES,
     max_size_bytes: MAX_SIZE_BYTES, quality_mbps: 0.6, qualityMbps: 0.6,
-    flash_button: true,
-    camera_roll_preview_enabled: true, camera_roll_video_trimming_enabled: true,
-    internal_camera_roll_video_upload_enabled: true,
-    camera_roll_video_upload_enabled: true, camera_roll_upload_enabled: true,
-    camera_roll_video_sound_enabled: true, cameraRollVideoSoundEnabled: true,
-    video_sound_enabled: true, videoSoundEnabled: true,
-    camera_microphone_enabled: true, cameraMicrophoneEnabled: true,
-    microphone_enabled: true, microphoneEnabled: true,
-    sound_enabled: true, soundEnabled: true,
-    audio_enabled: true, audioEnabled: true
+    flash_button: true
 });
 
 // 2A. CAMERA FILTER + CAMERA STYLES REMOTE FLAGS
-// Các key này lấy theo Remote Config đã phân tích; giữ nguyên các gate khác.
 var cameraFeatureGates = {};
 try {
     cameraFeatureGates = JSON.parse(obj.entries.feature_gates || "{}");
@@ -255,14 +237,25 @@ Object.assign(obj.entries, {
     trim_max_duration: durationStr, gold_max_duration: durationStr,
     goldMaxDuration: durationStr, max_file_size: MAX_SIZE_BYTES.toString(),
     max_upload_bytes: MAX_SIZE_BYTES.toString(), video_quality_mbps: "0.6",
+    // Remote: sound / mic
     video_sound_enabled: "true", videoSoundEnabled: "true",
     camera_roll_video_sound_enabled: "true", cameraRollVideoSoundEnabled: "true",
-    microphone_enabled: "true", microphoneEnabled: "true",
-    camera_microphone_enabled: "true", cameraMicrophoneEnabled: "true",
     sound_enabled: "true", soundEnabled: "true",
     audio_enabled: "true", audioEnabled: "true",
+    microphone_enabled: "true", microphoneEnabled: "true",
+    camera_microphone_enabled: "true", cameraMicrophoneEnabled: "true",
     audio_session_deactivation_enabled: "true",
-    zoom_enabled: "true", upload_main: "false",
+    // Remote: gold badge
+    profileBadge: "enabled", gold_badge: "enabled", goldBadge: "enabled",
+    gold_since: "enabled", gold_since_badge: "enabled",
+    gold_member_since: "enabled", show_gold_since: "enabled",
+    profile_gold_badge: "enabled", profile_gold_card: "enabled",
+    gold_membership_card: "enabled", gold_card: "enabled",
+    profile_badge_visible: "enabled", gold_badge_profile_menu: "enabled",
+    // Remote: reply / DM camera
+    reply_prototype_enabled: "true",
+    zoom_enabled: "true",
+    upload_main: "false",
     upload_main_image_quality: "1.0", upload_main_image_size: "1440",
     upload_thumbnail_image_quality: "1.0", upload_thumbnail_image_size: "1020"
 });
@@ -275,8 +268,8 @@ Object.assign(obj.entries, {
     celebrity_inbox_limit: "999999999", celebrity_inbox_enabled: "true",
     celebrity_vip_qr_redemption_enabled: "true",
     friend_limit_geo_override: JSON.stringify({ experiments: {}, area_code_overrides: {} }),
-    friends_sheet_locket_count_config: JSON.stringify({ items: [ { threshold: 0, icon_name: "heart" }, { threshold: 1, icon_name: "heart.fill" }, { threshold: 10, emoji: "🤍" }, { threshold: 100, emoji: "💛" }, { threshold: 500, emoji: "❤️‍🔥" }, { threshold: 1000, emoji: "🌟🫶🌟" }, { threshold: 2000, emoji: "✨💟✨" }, { threshold: 5000, emoji: "⚡️😵‍💫⚡" }, { threshold: 10000, emoji: "✨⚡️😱⚡✨" } ]}),
-    friend_locket_count_config: JSON.stringify({ items: [ { threshold: 0, icon_name: "heart" }, { threshold: 1, icon_name: "heart.fill" }, { threshold: 10, emoji: "🤍" }, { threshold: 100, emoji: "💛" }, { threshold: 500, emoji: "❤️‍🔥" }, { threshold: 1000, emoji: "✨💗✨" }, { threshold: 2000, emoji: "✨️⭐️✨" }, { threshold: 5000, emoji: "✨💎✨" }, { threshold: 10000, emoji: "✨🔐💛✨" } ]}),
+    friends_sheet_locket_count_config: JSON.stringify({ items: [ { threshold: 0, icon_name: "heart" }, { threshold: 1, icon_name: "heart.fill" }, { threshold: 10, emoji: "🤍" }, { threshold: 100, emoji: "💛" }, { threshold: 500, emoji: "❤🔥" }, { threshold: 1000, emoji: "🌟🫶🌟" }, { threshold: 2000, emoji: "✨💟✨" }, { threshold: 5000, emoji: "⚡😵💫⚡" }, { threshold: 10000, emoji: "✨⚡😱⚡✨" } ]}),
+    friend_locket_count_config: JSON.stringify({ items: [ { threshold: 0, icon_name: "heart" }, { threshold: 1, icon_name: "heart.fill" }, { threshold: 10, emoji: "🤍" }, { threshold: 100, emoji: "💛" }, { threshold: 500, emoji: "❤🔥" }, { threshold: 1000, emoji: "✨💗✨" }, { threshold: 2000, emoji: "✨⭐✨" }, { threshold: 5000, emoji: "✨💎✨" }, { threshold: 10000, emoji: "✨🔐💛✨" } ]}),
     new_friends_monitoring_enabled: "true", improved_friend_suggestions: "true",
     show_friend_suggestions_by_default: "true", emoji_friend_suggestions: "true",
     prompt_contact_permissions_on_search: "true",
@@ -407,7 +400,7 @@ Object.assign(obj.entries, {
             items: [
                 { overlay_id: "caption:halloween_2026", source: "remote", caption: { background: { colors: ["#150804", "#C8540D"] }, icon: { data: "🎃", type: "emoji" }, max_lines: 1, text: "Halloween", localized_text: { en: "Halloween", vn: "Halloween" }, text_color: "#FFB182", type: "static_content" } },
                 { overlay_id: "caption:autumn_2026", source: "remote", caption: { background: { colors: ["#FFE0A0", "#F6A53A"] }, icon: { data: "🍂", type: "emoji" }, max_lines: 1, text: "Xin chào Mùa Thu", localized_text: { en: "Hello Autumn", vn: "Xin chào Mùa Thu" }, text_color: "#FFFFFF", type: "static_content" } },
-                { overlay_id: "caption:christmas_eve_2026", source: "remote", caption: { background: { colors: ["#2FA85F", "#176B3A"] }, icon: { data: "🕯️", type: "emoji" }, max_lines: 1, text: "Giáng sinh an lành", localized_text: { en: "Merry Christmas Eve", vn: "Giáng sinh an lành" }, text_color: "#FFFFFF", type: "static_content" } },
+                { overlay_id: "caption:christmas_eve_2026", source: "remote", caption: { background: { colors: ["#2FA85F", "#176B3A"] }, icon: { data: "🕯", type: "emoji" }, max_lines: 1, text: "Giáng sinh an lành", localized_text: { en: "Merry Christmas Eve", vn: "Giáng sinh an lành" }, text_color: "#FFFFFF", type: "static_content" } },
                 { overlay_id: "caption:christmas_day_2026", source: "remote", caption: { background: { colors: ["#E53935", "#A81818"] }, icon: { data: "🎄", type: "emoji" }, max_lines: 1, text: "Giáng sinh an lành", localized_text: { en: "Merry Christmas", vn: "Giáng sinh an lành" }, text_color: "#FFFFFF", type: "static_content" } },
                 { overlay_id: "caption:new_years_eve_2027", source: "remote", caption: { background: { colors: ["#FFC64B", "#FFEDBF"] }, icon: { data: "🥂", type: "emoji" }, max_lines: 1, text: "Xin chào 2027!", localized_text: { en: "Hello 2027!", vn: "Xin chào 2027!" }, text_color: "#643F00", type: "static_content" } },
                 { overlay_id: "caption:new_years_day_2027", source: "remote", caption: { background: { colors: ["#3B00EC", "#823FFF"] }, icon: { data: "💫", type: "emoji" }, max_lines: 1, text: "Xin chào 2027!", localized_text: { en: "Hello 2027!", vn: "Xin chào 2027!" }, text_color: "#FFFFFF", type: "static_content" } },
@@ -420,7 +413,7 @@ Object.assign(obj.entries, {
             items: [
                 { overlay_id: "caption:toi_nho_em", source: "remote", caption: { background: { colors: ["#FFFFFF", "#6D9EEB"] }, max_lines: 1, text: "보고 싶어 🥺", localized_text: { en: "I miss you 🥺", vn: "Tôi nhớ em 🥺" }, text_color: "#000000E6", type: "static_content" } },
                 { overlay_id: "caption:party_time", source: "remote", caption: { background: { colors: ["#5EFFF5", "#FCFF57"] }, icon: { data: "🪩", type: "emoji" }, max_lines: 1, text: "Party Time!", localized_text: { en: "Party Time!", vn: "Party Time!" }, text_color: "#000000E6", type: "static_content" } },
-                { overlay_id: "caption:good_morning", source: "remote", daily_start_hour: 5, daily_end_hour: 10, caption: { background: { colors: ["#EF7402", "#EABF0F"] }, icon: { data: "☀️", type: "emoji" }, max_lines: 1, text: "Good morning", localized_text: { en: "Good morning", vn: "Chào buổi sáng" }, text_color: "#FFFFFFE5", type: "static_content" } },
+                { overlay_id: "caption:good_morning", source: "remote", daily_start_hour: 5, daily_end_hour: 10, caption: { background: { colors: ["#EF7402", "#EABF0F"] }, icon: { data: "☀", type: "emoji" }, max_lines: 1, text: "Good morning", localized_text: { en: "Good morning", vn: "Chào buổi sáng" }, text_color: "#FFFFFFE5", type: "static_content" } },
                 { overlay_id: "caption:goodnight", source: "remote", daily_start_hour: 19.5, daily_end_hour: 24, caption: { background: { colors: ["#370C6F", "#575CD4"] }, icon: { data: "🌙", type: "emoji" }, max_lines: 1, text: "Goodnight", localized_text: { en: "Goodnight", vn: "Chúc ngủ ngon" }, text_color: "#FFFFFFE6", type: "static_content" } },
                 { overlay_id: "caption:miss_you", source: "remote", caption: { background: { colors: ["#EC0C00", "#FF493F"] }, icon: { data: "🥰", type: "emoji" }, max_lines: 1, text: "Miss you", localized_text: { en: "Miss you", vn: "Nhớ bạn" }, text_color: "#FFFFFFDB", type: "static_content" } },
                 { overlay_id: "caption:ootd", source: "remote", caption: { background: { colors: ["#FFFFFF", "#DBDBDB"] }, icon: { data: "🕶", type: "emoji" }, max_lines: 1, text: "OOTD", localized_text: { en: "OOTD", vn: "OOTD" }, text_color: "#101010E6", type: "static_content" } }
@@ -566,7 +559,7 @@ var customPickerFilters = [
     "frame_berry_days","frame_happy_snap","frame_sky_diary","photobooth_4cut","photobooth_cute","pb_holo_4cut","pb_scrapbook_ripped_4cut","pb_ripped_paper_4cut","pb_denim_ripped_2x2","frame_classic_pb","sticker_b_nh_lu_n_minh_tu","cmt_locket","khung_hello_kitty_pastel_ng_t_ng_o","khung_hello_kitty_h_ng_pastel","khung_nh_n_pastel_vi_n_ren","khung_nh_hoa_pastel_vi_n_xanh_m_nh","khung_nh_vu_ng_m_ng_nh_n_b_c","khung_kh_ng_gian_xanh_pastel","khung_vu_ng_ng_i_sao_h_ng_pastel","khung_nh_pastel_vi_n_s_h_i_c_u","khung_nh_shin_chan_vi_n_m_nh","khung_anh_o_kitty_v_sao","khung_xanh_v_tay_sao_v_ng","sinh_nh_t_hello_kitty_ho_i_c","pb_single_y2k_silver_holo","pb_single_denim_ripped","pb_single_film_nostalgia"
 ];
 
-// CẤU TRÚC un.js GỐC
+// CẤU TRÚC gốc
 var locketCameraFilterConfig = {
     allows_custom_filters: true,
     show_filter_button: true,
@@ -589,142 +582,7 @@ Object.assign(obj.entries, {
 });
 
 // ============================================================
-// 7. PAYWALL CONFIG + REMOTE KEYS
-// ============================================================
-var paywallConfigPayload = {
-    uid: "v4_vietnam_yearly",
-    title: { en: "Locket Gold", vi: "Locket Gold" },
-    subtitle: {
-        en: "Members have so much\nmore fun on Locket!",
-        vi: "Các thành viên có thể làm nhiều\nđiều thật vui nhộn trên Locket"
-    },
-    primary_button_title: { en: "Upgrade your Locket", vi: "Nâng cấp Locket của bạn" },
-    primary_button_icon: "lock.open.fill",
-    dismiss_button_title: { en: "No thanks!", vi: "Không, cảm ơn!" },
-    fade_in_animation: false,
-    button_container_style: "fade",
-    subscribe_sheet_title: { en: "Subscribe to\nLocket Gold", vi: "Đăng ký gói\nLocket Gold" },
-    subscribe_button_title: { en: "Subscribe", vi: "Đăng ký gói" },
-    coming_soon_title: { en: "Coming soon!", vi: "Sắp có!" },
-    coming_soon_subtitle: {
-        en: "You haven't been charged, but you'll be the first to know once it's ready.",
-        vi: "Bạn chưa bị trừ tiền, nhưng bạn sẽ được thông báo đầu tiên sau khi mọi thứ đã sẵn sàng."
-    },
-    compact_profile_banner_title: { en: "Get Locket Gold", vi: "Thử Locket Gold" },
-    profile_banner_title: { en: "Locket Gold", vi: "Locket Gold" },
-    profile_banner_subtitle: { en: "Unlock the best of Locket", vi: "Mở khóa các tính năng tốt nhất của Locket" },
-    completed_title: { en: "Welcome to Gold!", vi: "Chào mừng bạn đến với Locket Gold!" },
-    completed_subtitle: {
-        en: "You now have access to all Locket Gold features. We're always adding more benefits, so check back soon.",
-        vi: "Giờ đây bạn đã có quyền truy cập tất cả các tính năng của Locket Gold!"
-    },
-    completed_button_title: { en: "Done", vi: "Xong" },
-    early_access_title: { en: "Early access!", vi: "Truy cập sớm!" },
-    primary_features: [
-        { emoji: "🚫", title: { en: "Remove ads", vi: "Không có quảng cáo!" }, subtitle: { en: "Never see an ad in History!", vi: "Không bao giờ nhìn thấy một quảng cáo nào nữa" } },
-        { emoji: "🎥", title: { en: "Video Lockets", vi: "Video Lockets" }, subtitle: { en: "Record short video clips!", vi: "Ghi lại các video clip ngắn!" }, early_access: true },
-        { emoji: "👀", title: { en: "Locket views", vi: "Lượt xem Locket" }, subtitle: { en: "See who's opened your Lockets", vi: "Xem những người đã mở Locket của bạn" } },
-        { emoji: "🏞️", title: { en: "Upload from camera roll", vi: "Tải lên từ cuộn camera" }, subtitle: { en: "Share memories from your library", vi: "Chia sẻ các kỷ niệm từ thư viện của bạn" } },
-        { emoji: "❤️‍🔥", title: { en: "Unlimited friends", vi: "Thêm bạn bè tùy ý" }, subtitle: { en: "Add as many friends as you'd like!", vi: "Thêm bao nhiêu bạn bè tùy ý!" }, early_access: true },
-        { emoji: "💛", title: { en: "Custom app icon", vi: "Biểu tượng ứng dụng tùy chỉnh" }, subtitle: { en: "Decorate your Home Screen", vi: "Trang trí Màn hình chính của bạn" } },
-        { emoji: "💬", title: { en: "Send longer captions", vi: "Gửi phụ đề dài hơn" }, subtitle: { en: "Type even more on your photos!", vi: "Điền nhiều nội dung hơn nữa trên các ảnh của bạn!" } }
-    ],
-    secondary_features: [
-        { emoji: "🆕", title: { en: "Early product updates", vi: "Truy cập tính năng mới sớm hơn" } },
-        { emoji: "🎁", title: { en: "Monthly feature drops", vi: "Phát hành tính năng mới hằng tháng" } },
-        { emoji: "🏅", title: { en: "Membership badge", vi: "Huy hiệu thành viên" } }
-    ],
-    offering_kind: "prod",
-    plans: [
-        { title: { en: "1 Year", vi: "1 năm" }, package: "locket_1600_1y" },
-        { title: { en: "1 Month", vi: "1 tháng" }, package: "locket_199_1m" }
-    ]
-};
-
-function applyPaywallAndRemoteKeys(entries) {
-    if (!entries || typeof entries !== "object") return;
-
-    // 1. Paywall config & Gold entitlement
-    Object.assign(entries, {
-        paywall_config: JSON.stringify(paywallConfigPayload),
-        purchases_enabled: "true",
-        purchases_entitlement: "Gold",
-        paywall_local_trial_unlocked: "true",
-        test_flight_purchase_override_enabled: "true",
-        gold_subscription_override: "true",
-        profile_gold_banner_features_enabled: "true",
-        android_subscribe_gold_button_enabled: "false",
-        profile_badge_visible: "true",
-        is_gold: "true", has_gold: "true", is_gold_user: "true",
-        user_is_gold: "true", gold_user: "true", gold_active: "true"
-    });
-
-    // 2. Paywall presentation & upsell (tắt hết popup)
-    entries.paywall_presentation_config = JSON.stringify({
-        uid: "v1_no_popup", onboarding: false, after_sent_moment: false,
-        after_moment: false, after_capture: false, on_foreground: false,
-        holiday_effects: false, camera_filters: false, camera_filter: false,
-        filters: false, filter: false, ai_filter: false, ai_filters: false,
-        filtered_image: false, filtered_images: false, generate_filtered_image: false,
-        interval: 2592000, profile_banner: true
-    });
-
-    entries.upsell_features = JSON.stringify({
-        app_icon_picker: false, camera_roll: false, camera_theme: false,
-        locket_views: false, remove_ads: false, custom_widget_frames: false,
-        unlimited_friends: false, filter: false, filters: false,
-        camera_filter: false, camera_filters: false,
-        holiday_filter: false, holiday_filters: false, holiday_effects: false,
-        ai_filter: false, ai_filters: false
-    });
-
-    // 3. Feature gates — badge & entitlement keys
-    var fg = {};
-    try { fg = JSON.parse(entries.feature_gates || "{}"); } catch (e) { fg = {}; }
-    Object.assign(fg, {
-        app_icon_picker: "enabled", appIconPicker: "enabled",
-        camera_roll: "enabled", cameraRoll: "enabled",
-        camera_roll_video: "enabled", cameraRollVideo: "enabled",
-        camera_roll_video_upload: "enabled", cameraRollVideoUpload: "enabled",
-        locket_views: "enabled", locketViews: "enabled",
-        moment_views: "enabled", momentViews: "enabled",
-        moment_view: "enabled", momentView: "enabled",
-        long_captions: "enabled", longCaptions: "enabled",
-        unlimited_friends: "enabled", unlimitedFriends: "enabled",
-        profile_badge: "enabled", profileBadge: "enabled",
-        gold_badge: "enabled", goldBadge: "enabled",
-        gold_since: "enabled", gold_since_badge: "enabled", goldSinceBadge: "enabled",
-        gold_member_since: "enabled", show_gold_since: "enabled",
-        profile_gold_badge: "enabled", profile_gold_card: "enabled",
-        gold_membership_card: "enabled", gold_card: "enabled",
-        profile_badge_visible: "enabled", gold_badge_profile_menu: "enabled",
-        remove_ads: "enabled", removeAds: "enabled",
-        custom_widget_frames: "enabled", customWidgetFrames: "enabled",
-        close_friends: "enabled", closeFriends: "enabled",
-        best_friends: "enabled", bestFriends: "enabled",
-        send_to_self: "enabled", sendToSelf: "enabled",
-        send_to_self_only: "enabled", sendToSelfOnly: "enabled"
-    });
-    entries.feature_gates = JSON.stringify(fg);
-
-    // 4. Feature gate overrides — badge & Gold card
-    var go = {};
-    try { go = JSON.parse(entries.feature_gates_override || "{}"); } catch (e) { go = {}; }
-    Object.assign(go, {
-        profileBadge: true, gold_badge: true, goldBadge: true,
-        gold_since: true, gold_since_badge: true,
-        gold_member_since: true, show_gold_since: true,
-        profile_gold_badge: true, profile_gold_card: true,
-        gold_membership_card: true, gold_card: true,
-        profile_badge_visible: true, gold_badge_profile_menu: true
-    });
-    entries.feature_gates_override = JSON.stringify(go);
-}
-
-applyPaywallAndRemoteKeys(obj.entries);
-
-// ============================================================
-// 8. HÀM VẢ CỰC MẠNH
+// 7. HÀM VẢ CỰC MẠNH
 // ============================================================
 function hamVaForceOverride(entries) {
     if (!entries || typeof entries !== "object") return;
@@ -759,30 +617,47 @@ function hamVaForceOverride(entries) {
     entries["filter_paywall_enabled"] = "false";
     entries["camera_filter_paywall_enabled"] = "false";
     entries["filter_upsell_enabled"] = "false";
+    entries["cache_ttl_seconds"] = "0";
+    entries["client_cache_ttl_sec"] = "0";
 
-    // Audio / Sound
+    // Remote inject: sound / mic
     entries["video_sound_enabled"] = "true";
     entries["videoSoundEnabled"] = "true";
     entries["camera_roll_video_sound_enabled"] = "true";
     entries["cameraRollVideoSoundEnabled"] = "true";
-    entries["microphone_enabled"] = "true";
-    entries["microphoneEnabled"] = "true";
-    entries["camera_microphone_enabled"] = "true";
-    entries["cameraMicrophoneEnabled"] = "true";
     entries["sound_enabled"] = "true";
     entries["soundEnabled"] = "true";
     entries["audio_enabled"] = "true";
     entries["audioEnabled"] = "true";
+    entries["microphone_enabled"] = "true";
+    entries["microphoneEnabled"] = "true";
+    entries["camera_microphone_enabled"] = "true";
+    entries["cameraMicrophoneEnabled"] = "true";
 
-    // Purchases / entitlement
-    entries["purchases_enabled"] = "true";
-    entries["purchases_entitlement"] = "Gold";
-    entries["paywall_local_trial_unlocked"] = "true";
-    entries["test_flight_purchase_override_enabled"] = "true";
-    entries["gold_subscription_override"] = "true";
+    // Remote inject: gold badge
+    entries["profileBadge"] = "enabled";
+    entries["gold_badge"] = "enabled";
+    entries["goldBadge"] = "enabled";
+    entries["gold_since"] = "enabled";
+    entries["gold_since_badge"] = "enabled";
+    entries["gold_member_since"] = "enabled";
+    entries["show_gold_since"] = "enabled";
+    entries["profile_gold_badge"] = "enabled";
+    entries["profile_gold_card"] = "enabled";
+    entries["gold_membership_card"] = "enabled";
+    entries["gold_card"] = "enabled";
+    entries["profile_badge_visible"] = "enabled";
+    entries["gold_badge_profile_menu"] = "enabled";
+    entries["gold_camera_themes"] = "enabled";
 
-    entries["cache_ttl_seconds"] = "0";
-    entries["client_cache_ttl_sec"] = "0";
+    // Remote inject: camera_roll_preview
+    entries["camera_roll_preview_enabled"] = "true";
+    entries["camera_roll_video_trimming_enabled"] = "true";
+    entries["internal_camera_roll_video_upload_enabled"] = "true";
+    entries["camera_roll_video_upload_enabled"] = "true";
+
+    // Remote inject: reply / DM camera
+    entries["reply_prototype_enabled"] = "true";
 
     // Đảm bảo config filter không bị ghi đè
     entries["camera_filter_config"] = JSON.stringify(locketCameraFilterConfig);
