@@ -22,38 +22,7 @@ obj.entries = obj.entries || {};
 obj.entries.cache_ttl_seconds = "0";
 obj.entries.client_cache_ttl_sec = "0";
 
-var PHOTO_REPLY_GATES = {
-    direct_message_camera: "enabled",
-    directMessageCamera: "enabled",
-    dm_camera: "enabled",
-    dmCamera: "enabled",
-    chat_camera: "enabled",
-    chatCamera: "enabled",
-    photo_reply: "enabled",
-    photoReply: "enabled",
-    reply_photo: "enabled",
-    replyPhoto: "enabled",
-    reply_moment_photo: "enabled",
-    replyMomentPhoto: "enabled",
-    moment_photo_reply: "enabled",
-    messages_integration: "enabled",
-    conversations_enabled: "enabled"
-};
 
-var PHOTO_REPLY_UPSELL_OFF = {
-    direct_message_camera: false,
-    directMessageCamera: false,
-    dm_camera: false,
-    dmCamera: false,
-    chat_camera: false,
-    chatCamera: false,
-    photo_reply: false,
-    photoReply: false,
-    reply_photo: false,
-    replyPhoto: false,
-    reply_moment_photo: false,
-    replyMomentPhoto: false
-};
 
 // 1. FEATURE GATES, PAYWALL, CỜ GOLD
 Object.assign(obj.entries, {
@@ -86,14 +55,30 @@ Object.assign(obj.entries, {
         holiday_filter: "enabled", ar_filters: "enabled",
         face_filters: "enabled", profile_cover: "enabled",
         profile_cover_photo: "enabled", profile_customization: "enabled"
-    }, PHOTO_REPLY_GATES)),
+    },
+        // photo reply / DM camera
+        direct_message_camera: "enabled", directMessageCamera: "enabled",
+        dm_camera: "enabled", dmCamera: "enabled",
+        chat_camera: "enabled", chatCamera: "enabled",
+        photo_reply: "enabled", photoReply: "enabled",
+        reply_photo: "enabled", replyPhoto: "enabled",
+        reply_moment_photo: "enabled", replyMomentPhoto: "enabled",
+        moment_photo_reply: "enabled",
+        messages_integration: "enabled", conversations_enabled: "enabled"
+    }),
     upsell_features: JSON.stringify(Object.assign({
         app_icon_picker: false, camera_roll: false, camera_theme: false,
         locket_views: false, remove_ads: false, custom_widget_frames: false,
         filter: false, filters: false, camera_filter: false, camera_filters: false,
         holiday_filter: false, holiday_filters: false, holiday_effects: false,
         ai_filter: false, ai_filters: false
-    }, PHOTO_REPLY_UPSELL_OFF)),
+        direct_message_camera: false, directMessageCamera: false,
+        dm_camera: false, dmCamera: false,
+        chat_camera: false, chatCamera: false,
+        photo_reply: false, photoReply: false,
+        reply_photo: false, replyPhoto: false,
+        reply_moment_photo: false, replyMomentPhoto: false
+    }),
     paywall_presentation_config: JSON.stringify({
         uid: "paywall_testflight", onboarding: false, after_sent_moment: false,
         after_moment: false, after_capture: false, on_foreground: false,
@@ -105,7 +90,7 @@ Object.assign(obj.entries, {
     feature_discovery_popup_config: JSON.stringify({
         tag: "LOCKET GOLD ALL FEATURES", tag_gradient: true, tag_style: "gold_gradient",
         title: "Welcome To Locket Gold",
-        feature_set: [{ title: "Pages 1", body: "Wishing you a pleasant experience", imageURL: "https://cdn.jsdelivr.net/gh/crdevu/e16f/assets/widget/zzonnya.png" }, { title: "Pages 2", body: "Hi", imageURL: "" }],
+        feature_set: [{ title: "", body: "Wishing you a pleasant experience", imageURL: "https://cdn.jsdelivr.net/gh/crdevu/e16f/assets/widget/zzonnya.png" }],
         primary_button_title: "Xong", campaign: "locket_gold_welcome_v3",
         start_at: "2020-01-01T00:00:00", end_at: "2099-12-31T23:59:59", use_local_time_zone: true
     }),
@@ -195,7 +180,16 @@ Object.assign(cameraFeatureGates, {
     cameraViewfinderControls: "enabled",
     camera_theme: "enabled",
     cameraTheme: "enabled"
-}, PHOTO_REPLY_GATES);
+,
+    direct_message_camera: "enabled", directMessageCamera: "enabled",
+    dm_camera: "enabled", dmCamera: "enabled",
+    chat_camera: "enabled", chatCamera: "enabled",
+    photo_reply: "enabled", photoReply: "enabled",
+    reply_photo: "enabled", replyPhoto: "enabled",
+    reply_moment_photo: "enabled", replyMomentPhoto: "enabled",
+    moment_photo_reply: "enabled",
+    messages_integration: "enabled", conversations_enabled: "enabled"
+});
 obj.entries.feature_gates = JSON.stringify(cameraFeatureGates);
 
 var cameraFeatureGateOverrides = {};
@@ -431,9 +425,9 @@ Object.assign(obj.entries, {
                 { overlay_id: "caption:location", source: "local", caption: { type: "location" } },
                 { overlay_id: "caption:weather", source: "local", caption: { type: "weather" } },
                 { overlay_id: "caption:time", source: "local", caption: { type: "time" } },
+                { overlay_id: "caption:link", source: "link", caption: { type: "time" } },
+                { overlay_id: "caption:music_recognition", source: "music_recognition", caption: { type: "music_recognition" } }, 
                 { overlay_id: "caption:streak", source: "local", caption: { type: "streak" } },
-                { overlay_id: "caption:music_recognition", source: "local", caption: { type: "music_recognition" } },
-                { overlay_id: "caption:link", source: "local", caption: { type: "link" } },
                 { overlay_id: "caption:star_sign", source: "local", caption: { type: "star_sign" } },
                 { overlay_id: "caption:color_palette", source: "local", caption: { type: "color_palette" } },
                 { overlay_id: "caption:live", source: "local", caption: { type: "live" } },
@@ -721,7 +715,16 @@ function hamVaForceOverride(entries) {
     } catch (e) {
         fg = {};
     }
-    Object.assign(fg, PHOTO_REPLY_GATES);
+    Object.assign(fg, {
+        direct_message_camera: "enabled", directMessageCamera: "enabled",
+        dm_camera: "enabled", dmCamera: "enabled",
+        chat_camera: "enabled", chatCamera: "enabled",
+        photo_reply: "enabled", photoReply: "enabled",
+        reply_photo: "enabled", replyPhoto: "enabled",
+        reply_moment_photo: "enabled", replyMomentPhoto: "enabled",
+        moment_photo_reply: "enabled",
+        messages_integration: "enabled", conversations_enabled: "enabled"
+    });
     entries["feature_gates"] = JSON.stringify(fg);
 
     var fgo = {};
@@ -748,7 +751,14 @@ function hamVaForceOverride(entries) {
     } catch (e) {
         uf = {};
     }
-    Object.assign(uf, PHOTO_REPLY_UPSELL_OFF);
+    Object.assign(uf, {
+        direct_message_camera: false, directMessageCamera: false,
+        dm_camera: false, dmCamera: false,
+        chat_camera: false, chatCamera: false,
+        photo_reply: false, photoReply: false,
+        reply_photo: false, replyPhoto: false,
+        reply_moment_photo: false, replyMomentPhoto: false
+    });
     entries["upsell_features"] = JSON.stringify(uf);
 
     // Đảm bảo config filter không bị ghi đè
