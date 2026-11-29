@@ -24,7 +24,7 @@ obj.entries.client_cache_ttl_sec = "0";
 
 // 1. FEATURE GATES, PAYWALL, CỜ GOLD
 Object.assign(obj.entries, {
-    feature_gates: JSON.stringify(Object.assign({
+    feature_gates: JSON.stringify({
         app_icon_picker: "enabled", camera_roll: "enabled", camera_roll_video: "enabled",
         camera_roll_video_30s: "enabled", camera_roll_video_upload: "enabled",
         camera_roll_video_upload_30s: "enabled", camera_roll_longer_video: "enabled",
@@ -52,8 +52,7 @@ Object.assign(obj.entries, {
         holiday_effects: "enabled", holiday_filters: "enabled",
         holiday_filter: "enabled", ar_filters: "enabled",
         face_filters: "enabled", profile_cover: "enabled",
-        profile_cover_photo: "enabled", profile_customization: "enabled"
-    },
+        profile_cover_photo: "enabled", profile_customization: "enabled",
         // photo reply / DM camera
         direct_message_camera: "enabled", directMessageCamera: "enabled",
         dm_camera: "enabled", dmCamera: "enabled",
@@ -64,12 +63,13 @@ Object.assign(obj.entries, {
         moment_photo_reply: "enabled",
         messages_integration: "enabled", conversations_enabled: "enabled"
     }),
-    upsell_features: JSON.stringify(Object.assign({
+    upsell_features: JSON.stringify({
+
         app_icon_picker: false, camera_roll: false, camera_theme: false,
         locket_views: false, remove_ads: false, custom_widget_frames: false,
         filter: false, filters: false, camera_filter: false, camera_filters: false,
         holiday_filter: false, holiday_filters: false, holiday_effects: false,
-        ai_filter: false, ai_filters: false
+        ai_filter: false, ai_filters: false,
         direct_message_camera: false, directMessageCamera: false,
         dm_camera: false, dmCamera: false,
         chat_camera: false, chatCamera: false,
@@ -88,7 +88,7 @@ Object.assign(obj.entries, {
     feature_discovery_popup_config: JSON.stringify({
         tag: "LOCKET GOLD ALL FEATURES", tag_gradient: true, tag_style: "gold_gradient",
         title: "Welcome To Locket Gold",
-        feature_set: [{ title: "", body: "Wishing you a pleasant experience", imageURL: "https://cdn.jsdelivr.net/gh/crdevu/e16f/assets/widget/zzonnya.png" }],
+        feature_set: [{ title: "github", body: "Wishing you a pleasant experience", imageURL: "https://cdn.jsdelivr.net/gh/crdevu/e16f/assets/widget/zzonnya.png" }],
         primary_button_title: "Xong", campaign: "locket_gold_welcome_v3",
         start_at: "2020-01-01T00:00:00", end_at: "2099-12-31T23:59:59", use_local_time_zone: true
     }),
@@ -409,7 +409,7 @@ Object.assign(obj.entries, {
         "good_morning", "goodnight", "ootd", "miss_you", "custom",
         "halloween_2026", "autumn_2026", "christmas_eve_2026", "christmas_day_2026",
         "new_years_eve_2027", "new_years_day_2027", "new_years_day_2027_alternate",
-        "no_memory", "quote", "breaking_news", "link", "music_recognition"
+        "no_memory", "quote", "breaking_news"
     ]),
     overlay_items: JSON.stringify([
         {
@@ -423,8 +423,6 @@ Object.assign(obj.entries, {
                 { overlay_id: "caption:location", source: "local", caption: { type: "location" } },
                 { overlay_id: "caption:weather", source: "local", caption: { type: "weather" } },
                 { overlay_id: "caption:time", source: "local", caption: { type: "time" } },
-                { overlay_id: "caption:link", source: "link", caption: { type: "time" } },
-                { overlay_id: "caption:music_recognition", source: "music_recognition", caption: { type: "music_recognition" } }, 
                 { overlay_id: "caption:streak", source: "local", caption: { type: "streak" } },
                 { overlay_id: "caption:star_sign", source: "local", caption: { type: "star_sign" } },
                 { overlay_id: "caption:color_palette", source: "local", caption: { type: "color_palette" } },
