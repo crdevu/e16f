@@ -168,16 +168,11 @@ try {
     cameraFeatureGates = {};
 }
 Object.assign(cameraFeatureGates, {
-    camera_filter_sheet: "enabled",
-    cameraFilterSheet: "enabled",
-    camera_filters: "enabled",
-    camera_filter: "enabled",
-    camera_styles: "enabled",
-    cameraStyles: "enabled",
-    camera_viewfinder_controls: "enabled",
-    cameraViewfinderControls: "enabled",
-    camera_theme: "enabled",
-    cameraTheme: "enabled"
+    camera_filter_sheet: "enabled", cameraFilterSheet: "enabled",
+    camera_filters: "enabled", camera_filter: "enabled",
+    camera_styles: "enabled", cameraStyles: "enabled",
+    camera_viewfinder_controls: "enabled", cameraViewfinderControls: "enabled",
+    camera_theme: "enabled", cameraTheme: "enabled"
 ,
     direct_message_camera: "enabled", directMessageCamera: "enabled",
     dm_camera: "enabled", dmCamera: "enabled",
@@ -197,64 +192,40 @@ try {
     cameraFeatureGateOverrides = {};
 }
 Object.assign(cameraFeatureGateOverrides, {
-    cameraFilterSheet: true,
-    camera_filter_sheet: true,
-    cameraStyles: true,
-    camera_styles: true,
-    cameraViewfinderControls: true,
-    camera_viewfinder_controls: true,
-    cameraTheme: true,
-    camera_theme: true,
-    direct_message_camera: true,
-    directMessageCamera: true,
-    dm_camera: true,
-    chat_camera: true,
-    photo_reply: true,
-    photoReply: true,
-    reply_photo: true,
-    reply_moment_photo: true
+    cameraFilterSheet: true, camera_filter_sheet: true,
+    cameraStyles: true, camera_styles: true,
+    cameraViewfinderControls: true, camera_viewfinder_controls: true,
+    cameraTheme: true, camera_theme: true,
+    direct_message_camera: true, directMessageCamera: true,
+    dm_camera: true, chat_camera: true,
+    photo_reply: true, photoReply: true,
+    reply_photo: true, reply_moment_photo: true
 });
 obj.entries.feature_gates_override = JSON.stringify(cameraFeatureGateOverrides);
 
 Object.assign(obj.entries, {
     // Camera Filter controls
-    camera_filter_button: "true",
-    camera_filter_button_enabled: "true",
-    camera_filter_enabled: "true",
-    camera_filters_enabled: "true",
-    camera_filter_sheet: "true",
-    camera_filter_sheet_enabled: "true",
-    enable_camera_filter: "true",
-    filter_picker_enabled: "true",
-    camera_filter_gold_only: "false",
-    camera_filters_gold_only: "false",
+    camera_filter_button: "true", camera_filter_button_enabled: "true",
+    camera_filter_enabled: "true", camera_filters_enabled: "true",
+    camera_filter_sheet: "true", camera_filter_sheet_enabled: "true",
+    enable_camera_filter: "true", filter_picker_enabled: "true",
+    camera_filter_gold_only: "false", camera_filters_gold_only: "false",
 
     // Camera Styles controls
-    camera_styles_enabled: "true",
-    camera_styles_premium: "false",
-    camera_style_entry: "true",
-    camera_style_library: "true",
-    camera_style_gold_badge: "true",
-    camera_style_tooltip_shown: "true",
-    camera_style_tooltip_tapped: "true",
-    camera_style_upsell: "false",
-    gold_camera_themes: "true",
-    gold_camera_themes_profile_menu: "true",
+    camera_styles_enabled: "true", camera_styles_premium: "false",
+    camera_style_entry: "true", camera_style_library: "true",
+    camera_style_gold_badge: "true", camera_style_tooltip_shown: "true",
+    camera_style_tooltip_tapped: "true", camera_style_upsell: "false",
+    gold_camera_themes: "true",gold_camera_themes_profile_menu: "true",
     camera_theme_upsell: "false",
 
     // Individual Camera Styles
-    camera_style_cybershot_w80: "true",
-    camera_style_digicam: "true",
-    camera_style_ricoh_gr_iii: "true",
-    camera_style_vhs: "true",
-    camera_style_quicksnap: "true",
-    camera_style_funsaver: "true",
-    camera_style_leica_m6: "true",
-    camera_style_polaroid_600: "true",
-    camera_style_instax_mini_12: "true",
-    camera_style_super_8: "true",
-    camera_style_lofi: "true",
-    camera_style_fisheye: "true",
+    camera_style_cybershot_w80: "true", camera_style_digicam: "true",
+    camera_style_ricoh_gr_iii: "true", camera_style_vhs: "true",
+    camera_style_quicksnap: "true", camera_style_funsaver: "true",
+    camera_style_leica_m6: "true", camera_style_polaroid_600: "true",
+    camera_style_instax_mini_12: "true", camera_style_super_8: "true",
+    camera_style_lofi: "true", camera_style_fisheye: "true",
     camera_style_laptop: "true",
 
     camera_roll_preview_enabled: "true", camera_roll_video_enabled: "true",
@@ -283,16 +254,11 @@ Object.assign(obj.entries, {
     gold_membership_card: "enabled", gold_card: "enabled",
     profile_badge_visible: "enabled", gold_badge_profile_menu: "enabled",
     // Remote: reply / photo reply / DM camera
-    reply_prototype_enabled: "true",
-    photo_reply_enabled: "true",
-    photoReplyEnabled: "true",
-    reply_photo_enabled: "true",
-    reply_moment_photo_enabled: "true",
-    direct_message_camera_enabled: "true",
-    dm_camera_enabled: "true",
-    chat_camera_enabled: "true",
-    zoom_enabled: "true",
-    upload_main: "false",
+    reply_prototype_enabled: "true", photo_reply_enabled: "true",
+    photoReplyEnabled: "true", reply_photo_enabled: "true",
+    reply_moment_photo_enabled: "true", direct_message_camera_enabled: "true",
+    dm_camera_enabled: "true", chat_camera_enabled: "true",
+    zoom_enabled: "true", upload_main: "false",
     upload_main_image_quality: "1.0", upload_main_image_size: "1440",
     upload_thumbnail_image_quality: "1.0", upload_thumbnail_image_size: "1020"
 });
@@ -409,7 +375,7 @@ Object.assign(obj.entries, {
         "good_morning", "goodnight", "ootd", "miss_you", "custom",
         "halloween_2026", "autumn_2026", "christmas_eve_2026", "christmas_day_2026",
         "new_years_eve_2027", "new_years_day_2027", "new_years_day_2027_alternate",
-        "no_memory", "quote", "breaking_news"
+        "no_memory", "quote", "breaking_news", "link", "music_recognition"
     ]),
     overlay_items: JSON.stringify([
         {
@@ -596,7 +562,6 @@ var customPickerFilters = [
     "frame_berry_days","frame_happy_snap","frame_sky_diary","photobooth_4cut","photobooth_cute","pb_holo_4cut","pb_scrapbook_ripped_4cut","pb_ripped_paper_4cut","pb_denim_ripped_2x2","frame_classic_pb","sticker_b_nh_lu_n_minh_tu","cmt_locket","khung_hello_kitty_pastel_ng_t_ng_o","khung_hello_kitty_h_ng_pastel","khung_nh_n_pastel_vi_n_ren","khung_nh_hoa_pastel_vi_n_xanh_m_nh","khung_nh_vu_ng_m_ng_nh_n_b_c","khung_kh_ng_gian_xanh_pastel","khung_vu_ng_ng_i_sao_h_ng_pastel","khung_nh_pastel_vi_n_s_h_i_c_u","khung_nh_shin_chan_vi_n_m_nh","khung_anh_o_kitty_v_sao","khung_xanh_v_tay_sao_v_ng","sinh_nh_t_hello_kitty_ho_i_c","pb_single_y2k_silver_holo","pb_single_denim_ripped","pb_single_film_nostalgia"
 ];
 
-// CẤU TRÚC gốc
 var locketCameraFilterConfig = {
     allows_custom_filters: true,
     show_filter_button: true,
