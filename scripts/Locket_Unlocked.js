@@ -105,7 +105,7 @@ Object.assign(obj.entries, {
     feature_discovery_popup_config: JSON.stringify({
         tag: "LOCKET GOLD ALL FEATURES", tag_gradient: true, tag_style: "gold_gradient",
         title: "Welcome To Locket Gold",
-        feature_set: [{ title: "", body: "Wishing you a pleasant experience", imageURL: "https://cdn.jsdelivr.net/gh/crdevu/e16f/assets/widget/zzonnya.png" }],
+        feature_set: [{ title: "Pages 1", body: "Wishing you a pleasant experience", imageURL: "https://cdn.jsdelivr.net/gh/crdevu/e16f/assets/widget/zzonnya.png" }, { title: "Pages 2", body: "Hi", imageURL: "" }],
         primary_button_title: "Xong", campaign: "locket_gold_welcome_v3",
         start_at: "2020-01-01T00:00:00", end_at: "2099-12-31T23:59:59", use_local_time_zone: true
     }),
@@ -417,7 +417,7 @@ Object.assign(obj.entries, {
         "good_morning", "goodnight", "ootd", "miss_you", "custom",
         "halloween_2026", "autumn_2026", "christmas_eve_2026", "christmas_day_2026",
         "new_years_eve_2027", "new_years_day_2027", "new_years_day_2027_alternate",
-        "no_memory", "quote", "breaking_news"
+        "no_memory", "quote", "breaking_news", "link", "music_recognition"
     ]),
     overlay_items: JSON.stringify([
         {
@@ -432,6 +432,8 @@ Object.assign(obj.entries, {
                 { overlay_id: "caption:weather", source: "local", caption: { type: "weather" } },
                 { overlay_id: "caption:time", source: "local", caption: { type: "time" } },
                 { overlay_id: "caption:streak", source: "local", caption: { type: "streak" } },
+                { overlay_id: "caption:music_recognition", source: "local", caption: { type: "music_recognition" } },
+                { overlay_id: "caption:link", source: "local", caption: { type: "link" } },
                 { overlay_id: "caption:star_sign", source: "local", caption: { type: "star_sign" } },
                 { overlay_id: "caption:color_palette", source: "local", caption: { type: "color_palette" } },
                 { overlay_id: "caption:live", source: "local", caption: { type: "live" } },
