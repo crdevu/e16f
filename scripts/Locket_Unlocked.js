@@ -22,13 +22,6 @@ obj.entries = obj.entries || {};
 obj.entries.cache_ttl_seconds = "0";
 obj.entries.client_cache_ttl_sec = "0";
 
-// 0A. CUSTOM REMOTE CONFIG — AMBASSADOR + LEGAL NOTICE
-// Values copied from firebase:fetch.json to preserve the expected schema.
-Object.assign(obj.entries, {
-    ambassador_invite_popup_config: "{\"enabled\":true,\"reward_months\":12,\"title\":\"Trở Thành Đại Sứ NoneDNS\",\"subtitle\":\"Chia sẻ Locket Gold cùng bạn bè và nhận quyền lợi độc quyền.\",\"acceptButtonTitle\":\"Tham Gia Ngay\",\"acceptedButtonTitle\":\"Đã Tham Gia\",\"acceptingAccessibilityLabel\":\"Đang đăng ký đại sứ NoneDNS\",\"typeformFormId\":\"nonedns\",\"successTitle\":\"Chào mừng Đại Sứ NoneDNS!\",\"successSubtitle\":\"Cảm ơn bạn đã đồng hành và phát triển cộng đồng Locket Việt Nam.\",\"benefits\":[{\"symbolName\":\"crown.fill\",\"title\":\"Nhận tính năng và ưu đãi độc quyền\"},{\"symbolName\":\"gift.fill\",\"title\":\"Nhận thưởng khi giới thiệu bạn bè\"},{\"symbolName\":\"star.fill\",\"title\":\"Được ghi nhận trong cộng đồng NoneDNS\"}],\"banner\":{\"title\":\"Đại Sứ NoneDNS\",\"inviteSubtitle\":\"Tham gia chương trình đại sứ\",\"manageSubtitle\":\"Quản lý chương trình đại sứ\",\"leaveTitle\":\"Rời chương trình\",\"leaveAlertTitle\":\"Rời chương trình Đại Sứ?\",\"leaveAlertMessage\":\"Bạn có thể đăng ký tham gia lại bất cứ lúc nào.\"}}",
-    legal_notice_config: "{\"acceptTitle\":\"Tôi Đã Hiểu\",\"description\":\"NoneDNS cung cấp cấu hình và tiện ích mở rộng trải nghiệm Locket. Vui lòng sử dụng có trách nhiệm và tuân thủ điều khoản dịch vụ.\",\"descriptionHighlights\":[\"NoneDNS\",\"sử dụng có trách nhiệm\",\"điều khoản dịch vụ\"],\"lastUpdateUid\":\"nonedns_legal_2026_11\",\"lastUpdateDate\":1794848400,\"mode\":\"privacy_policy_sheet\",\"promptInterval\":604800,\"rejectTitle\":\"Để Sau\"}"
-});
-
 // 1. FEATURE GATES, PAYWALL, CỜ GOLD
 Object.assign(obj.entries, {
     feature_gates: JSON.stringify({
@@ -94,8 +87,8 @@ Object.assign(obj.entries, {
     }),
     feature_discovery_popup_config: JSON.stringify({
         tag: "LOCKET GOLD ALL FEATURES", tag_gradient: true, tag_style: "gold_gradient",
-        title: "Welcome To Locket Gold",
-        feature_set: [{ title: "github", body: "Wishing you a pleasant experience", imageURL: "https://cdn.jsdelivr.net/gh/crdevu/e16f/assets/widget/zzonnya.png" }],
+        title: "", layout_mode: "compact",
+        feature_set: [{ title: "", body: "Wishing you a pleasant experience", imageURL: "https://cdn.jsdelivr.net/gh/crdevu/e16f/assets/widget/zzonnya.png" }],
         primary_button_title: "Xong", campaign: "locket_gold_welcome_v3",
         start_at: "2020-01-01T00:00:00", end_at: "2099-12-31T23:59:59", use_local_time_zone: true
     }),
@@ -321,10 +314,46 @@ Object.assign(obj.entries, {
 });
 
 Object.assign(obj.entries, {
-    widget_frame_event_max_images: "5", android_widget_frame_event_enabled: "true",
+    // Birthday
+    birthday_feature_config: JSON.stringify({
+        profile_menu: true, prompt_interval: 86400, show_frame: true,
+        sharing_preference_enabled: true, birthday_sharing_preference_enabled: true
+    }),
+    birthday_sharing_preference_enabled: "true",
+    birthdaySharingPreferenceEnabled: "true",
+    birthday_frame_enabled: "true",
+    calendarFriendBirthdaysDisplayEnabled: "true",
+    calendar_friend_birthdays_display_enabled: "true",
+    calendar_friend_birthdays: JSON.stringify({
+        fetching: true, calendar_display: true, calendarDisplay: true,
+        feature_popup: true, featurePopup: true,
+        settings_visibility_toggle_enabled: true, settingsVisibilityToggleEnabled: true,
+        fetch_ttl_seconds: 300, fetchTtlSeconds: 300
+    }),
+    // Widget
+    widget_frame_event_max_images: "0", android_widget_frame_event_enabled: "true",
+    android_widget_rewind_event_enabled: "true",
     widget_badge_enabled: "true", widget_badge_v2: "true",
-    widget_stale_state_enabled: "false", widget_last_sent_indicator: "false",
+    widget_indicator_duration: "100001",
+    widget_stale_state_enabled: "false", widget_stale_state_duration: "5",
+    widget_last_sent_indicator: "false",
     widget_sync_token_reload_mode: "clearTokenNever",
+    widget_looping_mode: "always", widget_looping_style: "reverse",
+    widget_include_sent_to_self_only: "true",
+    always_show_widget_in_full_color: "true",
+    always_show_widget_badge_for_video: "true",
+    widget_frame_event_enabled: "false",
+    widget_frame_events_disabled: "false",
+    custom_widget_frames_enabled: "true",
+    restrict_widget_badge_update: "false",
+    status_lock_screen_widget: "true",
+    android_add_widget_button_on_home: "true",
+    android_enable_widget_pinning: "true",
+    add_widget_profile_menu: "true",
+    pip_widget_setup: "go_home_cta",
+    persist_widget_setup_step: "true",
+    onboarding_widget_education_first: "true",
+    widget_auth_fix: "true", widget_auth_fix_2: "true",
     widget_frame_event: JSON.stringify({
         uid: "midautumn_2026", url: "https://cdn.jsdelivr.net/gh/crdevu/e16f/assets/widget/wg_ig.png",
         use_local_time_zone: true, placement: "below",
