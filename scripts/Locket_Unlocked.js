@@ -86,8 +86,8 @@ Object.assign(obj.entries, {
     }),
     feature_discovery_popup_config: JSON.stringify({
         tag: "LOCKET GOLD ALL FEATURES", tag_gradient: true, tag_style: "gold_gradient",
-        title: "", layout_mode: "compact",
-        feature_set: [{ title: "", body: "Wishing you a pleasant experience", imageURL: "https://cdn.jsdelivr.net/gh/crdevu/e16f/assets/widget/zzonnya.png" }],
+        title: "", layout_mode: "compact", descriptionHighlights: ["Wishing"],
+        feature_set: [{ title: "", body: "Wishing you a pleasant experience", imageURL: "https://cdn.jsdelivr.net/gh/crdevu/e16f/assets/widget/zzonnya.png" }, { title: "pages 2", body: "test", imageURL: "" }],
         primary_button_title: "Xong", campaign: "locket_gold_welcome_v3",
         start_at: "2020-01-01T00:00:00", end_at: "2099-12-31T23:59:59", use_local_time_zone: true
     }),
@@ -431,7 +431,9 @@ Object.assign(obj.entries, {
                 { overlay_id: "caption:live", source: "local", caption: { type: "live" } },
                 { overlay_id: "caption:locket_count", source: "local", caption: { type: "locket_count" } },
                 { overlay_id: "caption:quote", source: "local", caption: { type: "quote" } },
-                { overlay_id: "caption:breaking_news", source: "local", caption: { type: "breaking_news" } }
+                { overlay_id: "caption:breaking_news", source: "local", caption: { type: "breaking_news" } },
+                { overlay_id: "caption:link", source: "local", caption: { type: "link" } },
+                { overlay_id: "caption:music_recognition", source: "local", caption: { type: "music_recognition" } }
             ]
         },
         {
