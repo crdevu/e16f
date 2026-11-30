@@ -64,7 +64,6 @@ Object.assign(obj.entries, {
         messages_integration: "enabled", conversations_enabled: "enabled"
     }),
     upsell_features: JSON.stringify({
-
         app_icon_picker: false, camera_roll: false, camera_theme: false,
         locket_views: false, remove_ads: false, custom_widget_frames: false,
         filter: false, filters: false, camera_filter: false, camera_filters: false,
@@ -121,7 +120,8 @@ Object.assign(obj.entries, {
     is_gold: "true", has_gold: "true", is_gold_user: "true",
     user_is_gold: "true", gold_user: "true", gold_active: "true",
     all_filters_free: "true", unlocked_filters: "true",
-    camera_filter_max_count: "50", max_camera_filters: "50"
+    camera_filter_max_count: "50", max_camera_filters: "50",
+    history_undo_send_enabled: "true"
 });
 
 Object.assign(obj.entries, {
