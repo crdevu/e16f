@@ -86,8 +86,8 @@ Object.assign(obj.entries, {
     }),
     feature_discovery_popup_config: JSON.stringify({
         tag: "LOCKET GOLD ALL FEATURES", tag_gradient: true, tag_style: "gold_gradient",
-        title: "", layout_mode: "compact", descriptionHighlights: ["Wishing"],
-        feature_set: [{ title: "", body: "Wishing you a pleasant experience", imageURL: "https://cdn.jsdelivr.net/gh/crdevu/e16f/assets/widget/zzonnya.png" }, { title: "pages 2", body: "test", imageURL: "" }],
+        title: "", layout_mode: "compact",
+        feature_set: [{ title: "", body: "Wishing you a pleasant experience", imageURL: "https://cdn.jsdelivr.net/gh/crdevu/e16f/assets/widget/zzonnya.png" }, { title: "pages 2", body: "Huy Hoang (crdevu)", imageURL: "" }],
         primary_button_title: "Xong", campaign: "locket_gold_welcome_v3",
         start_at: "2020-01-01T00:00:00", end_at: "2099-12-31T23:59:59", use_local_time_zone: true
     }),
@@ -431,9 +431,7 @@ Object.assign(obj.entries, {
                 { overlay_id: "caption:live", source: "local", caption: { type: "live" } },
                 { overlay_id: "caption:locket_count", source: "local", caption: { type: "locket_count" } },
                 { overlay_id: "caption:quote", source: "local", caption: { type: "quote" } },
-                { overlay_id: "caption:breaking_news", source: "local", caption: { type: "breaking_news" } },
-                { overlay_id: "caption:link", source: "local", caption: { type: "link" } },
-                { overlay_id: "caption:music_recognition", source: "local", caption: { type: "music_recognition" } }
+                { overlay_id: "caption:breaking_news", source: "local", caption: { type: "breaking_news" } }
             ]
         },
         {
@@ -764,50 +762,6 @@ function hamVaForceOverride(entries) {
     entries["camera_filter_config"] = JSON.stringify(locketCameraFilterConfig);
     entries["celebrity_filter_config"] = JSON.stringify(locketCelebrityFilterConfig);
 }
-// 8. AMBASSADOR & LEGAL NOTICE
-Object.assign(obj.entries, {
-    ambassador_invite_popup_config: JSON.stringify({
-        enabled: true,
-        reward_months: 12,
-        title: "Trở Thành Đại Sứ NotisDNS",
-        subtitle: "Chia sẻ Locket Gold cùng bạn bè và nhận quyền lợi độc quyền.",
-        acceptButtonTitle: "Tham Gia Ngay",
-        acceptedButtonTitle: "Đã Tham Gia",
-        acceptingAccessibilityLabel: "Đang đăng ký đại sứ NotisDNS",
-        typeformFormId: "notisdns",
-        successTitle: "Chào mừng Đại Sứ NotisDNS!",
-        successSubtitle: "Cảm ơn bạn đã đồng hành và phát triển cộng đồng Locket Việt Nam.",
-        benefits: [
-            { symbolName: "crown.fill", title: "Nhận tính năng và ưu đãi độc quyền" },
-            { symbolName: "gift.fill", title: "Nhận thưởng khi giới thiệu bạn bè" },
-            { symbolName: "star.fill", title: "Được ghi nhận trong cộng đồng NoneDNS" }
-        ],
-        banner: {
-            title: "Đại Sứ NotisDNS",
-            inviteSubtitle: "Tham gia chương trình đại sứ",
-            manageSubtitle: "Quản lý chương trình đại sứ",
-            leaveTitle: "Rời chương trình",
-            leaveAlertTitle: "Rời chương trình Đại Sứ?",
-            leaveAlertMessage: "Bạn có thể đăng ký tham gia lại bất cứ lúc nào."
-        }
-    }),
-    legal_notice_config: JSON.stringify({
-        acceptTitle: "Tôi Đã Hiểu",
-        description: "locket.huyhoang.dev cung cấp cấu hình và tiện ích mở rộng trải nghiệm Locket. Vui lòng sử dụng có trách nhiệm và tuân thủ điều khoản dịch vụ. Dự án hoàn toàn miễn phí, không được mua bán dưới mọi hình thức",
-        descriptionHighlights: [
-            "locket.huyhoang.dev",
-            "sử dụng có trách nhiệm",
-            "điều khoản dịch vụ",
-            "không được mua bán dưới mọi hình thức"
-        ],
-        lastUpdateUid: "notisdns_legal_2026_11",
-        lastUpdateDate: 1794848400,
-        mode: "privacyPolicySheet",
-        promptInterval: 604800,
-        rejectTitle: "Để Sau"
-    })
-});
-
 hamVaForceOverride(obj.entries);
 
 $done({
