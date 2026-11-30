@@ -271,6 +271,18 @@ Object.assign(obj.entries, {
     celebrity_inbox_limit: "999999999", celebrity_inbox_enabled: "true",
     celebrity_vip_qr_redemption_enabled: "true",
     friend_limit_geo_override: JSON.stringify({ experiments: {}, area_code_overrides: {} }),
+    friend_grid_config: JSON.stringify({
+        presentation_mode: "always",
+        add_friend_sheet_config: {
+            presentation_mode: "contacts_enabled",
+            suggestions: true,
+            subtitle_types: [
+                "already_on_locket",
+                "common_friends_count",
+                "recently_joined"
+            ]
+        }
+    }),
     friends_sheet_locket_count_config: JSON.stringify({ items: [ { threshold: 0, icon_name: "heart" }, { threshold: 1, icon_name: "heart.fill" }, { threshold: 10, emoji: "🤍" }, { threshold: 100, emoji: "💛" }, { threshold: 500, emoji: "❤🔥" }, { threshold: 1000, emoji: "🌟🫶🌟" }, { threshold: 2000, emoji: "✨💟✨" }, { threshold: 5000, emoji: "⚡😵💫⚡" }, { threshold: 10000, emoji: "✨⚡😱⚡✨" } ]}),
     friend_locket_count_config: JSON.stringify({ items: [ { threshold: 0, icon_name: "heart" }, { threshold: 1, icon_name: "heart.fill" }, { threshold: 10, emoji: "🤍" }, { threshold: 100, emoji: "💛" }, { threshold: 500, emoji: "❤🔥" }, { threshold: 1000, emoji: "✨💗✨" }, { threshold: 2000, emoji: "✨⭐✨" }, { threshold: 5000, emoji: "✨💎✨" }, { threshold: 10000, emoji: "✨🔐💛✨" } ]}),
     new_friends_monitoring_enabled: "true", improved_friend_suggestions: "true",
