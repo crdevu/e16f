@@ -23,34 +23,10 @@ obj.entries.cache_ttl_seconds = "0";
 obj.entries.client_cache_ttl_sec = "0";
 
 // 0A. CUSTOM REMOTE CONFIG — AMBASSADOR + LEGAL NOTICE
+// Values copied from firebase:fetch.json to preserve the expected schema.
 Object.assign(obj.entries, {
-    ambassador_invite_popup_config: JSON.stringify({
-        enabled: true,
-        reward_months: 12,
-        title: "Trở Thành Đại Sứ NoneDNS",
-        subtitle: "Chia sẻ Locket Gold cùng bạn bè và nhận quyền lợi độc quyền.",
-        acceptButtonTitle: "Tham Gia Ngay",
-        acceptedButtonTitle: "Đã Tham Gia",
-        acceptingAccessibilityLabel: "Đang đăng ký đại sứ NoneDNS",
-        typeformFormId: "nonedns",
-        successTitle: "Chào mừng Đại Sứ NoneDNS!",
-        successSubtitle: "Cảm ơn bạn đã đồng hành và phát triển cộng đồng Locket Việt Nam."
-    }),
-    legal_notice_config: JSON.stringify({
-        acceptTitle: "Tôi Đã Hiểu",
-        description: "locket.huyhoang.dev cung cấp cấu hình và tiện ích mở rộng trải nghiệm Locket. Vui lòng sử dụng có trách nhiệm và tuân thủ điều khoản dịch vụ. Dự án hoàn toàn miễn phí, không được mua bán dưới mọi hình thức",
-        descriptionHighlights: [
-            "locket.huyhoang.dev",
-            "sử dụng có trách nhiệm",
-            "điều khoản dịch vụ",
-            "không được mua bán dưới mọi hình thức"
-        ],
-        lastUpdateUid: "nonedns_legal_2026_11",
-        lastUpdateDate: 1794848400,
-        mode: "privacyPolicySheet",
-        promptInterval: 604800,
-        rejectTitle: "Để Sau"
-    })
+    ambassador_invite_popup_config: "{\"enabled\":true,\"reward_months\":12,\"title\":\"Trở Thành Đại Sứ NoneDNS\",\"subtitle\":\"Chia sẻ Locket Gold cùng bạn bè và nhận quyền lợi độc quyền.\",\"acceptButtonTitle\":\"Tham Gia Ngay\",\"acceptedButtonTitle\":\"Đã Tham Gia\",\"acceptingAccessibilityLabel\":\"Đang đăng ký đại sứ NoneDNS\",\"typeformFormId\":\"nonedns\",\"successTitle\":\"Chào mừng Đại Sứ NoneDNS!\",\"successSubtitle\":\"Cảm ơn bạn đã đồng hành và phát triển cộng đồng Locket Việt Nam.\",\"benefits\":[{\"symbolName\":\"crown.fill\",\"title\":\"Nhận tính năng và ưu đãi độc quyền\"},{\"symbolName\":\"gift.fill\",\"title\":\"Nhận thưởng khi giới thiệu bạn bè\"},{\"symbolName\":\"star.fill\",\"title\":\"Được ghi nhận trong cộng đồng NoneDNS\"}],\"banner\":{\"title\":\"Đại Sứ NoneDNS\",\"inviteSubtitle\":\"Tham gia chương trình đại sứ\",\"manageSubtitle\":\"Quản lý chương trình đại sứ\",\"leaveTitle\":\"Rời chương trình\",\"leaveAlertTitle\":\"Rời chương trình Đại Sứ?\",\"leaveAlertMessage\":\"Bạn có thể đăng ký tham gia lại bất cứ lúc nào.\"}}",
+    legal_notice_config: "{\"acceptTitle\":\"Tôi Đã Hiểu\",\"description\":\"NoneDNS cung cấp cấu hình và tiện ích mở rộng trải nghiệm Locket. Vui lòng sử dụng có trách nhiệm và tuân thủ điều khoản dịch vụ.\",\"descriptionHighlights\":[\"NoneDNS\",\"sử dụng có trách nhiệm\",\"điều khoản dịch vụ\"],\"lastUpdateUid\":\"nonedns_legal_2026_11\",\"lastUpdateDate\":1794848400,\"mode\":\"privacy_policy_sheet\",\"promptInterval\":604800,\"rejectTitle\":\"Để Sau\"}"
 });
 
 // 1. FEATURE GATES, PAYWALL, CỜ GOLD
@@ -426,8 +402,7 @@ Object.assign(obj.entries, {
                 { overlay_id: "caption:live", source: "local", caption: { type: "live" } },
                 { overlay_id: "caption:locket_count", source: "local", caption: { type: "locket_count" } },
                 { overlay_id: "caption:quote", source: "local", caption: { type: "quote" } },
-                { overlay_id: "caption:breaking_news", source: "local", caption: { type: "breaking_news" } },
-                { oberlay_id: "caption:link", source: "local", caption: { type: "link" } }
+                { overlay_id: "caption:breaking_news", source: "local", caption: { type: "breaking_news" } }
             ]
         },
         {
