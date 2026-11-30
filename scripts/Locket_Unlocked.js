@@ -22,6 +22,37 @@ obj.entries = obj.entries || {};
 obj.entries.cache_ttl_seconds = "0";
 obj.entries.client_cache_ttl_sec = "0";
 
+// 0A. CUSTOM REMOTE CONFIG — AMBASSADOR + LEGAL NOTICE
+Object.assign(obj.entries, {
+    ambassador_invite_popup_config: JSON.stringify({
+        enabled: true,
+        reward_months: 12,
+        title: "Trở Thành Đại Sứ NoneDNS",
+        subtitle: "Chia sẻ Locket Gold cùng bạn bè và nhận quyền lợi độc quyền.",
+        acceptButtonTitle: "Tham Gia Ngay",
+        acceptedButtonTitle: "Đã Tham Gia",
+        acceptingAccessibilityLabel: "Đang đăng ký đại sứ NoneDNS",
+        typeformFormId: "nonedns",
+        successTitle: "Chào mừng Đại Sứ NoneDNS!",
+        successSubtitle: "Cảm ơn bạn đã đồng hành và phát triển cộng đồng Locket Việt Nam."
+    }),
+    legal_notice_config: JSON.stringify({
+        acceptTitle: "Tôi Đã Hiểu",
+        description: "locket.huyhoang.dev cung cấp cấu hình và tiện ích mở rộng trải nghiệm Locket. Vui lòng sử dụng có trách nhiệm và tuân thủ điều khoản dịch vụ. Dự án hoàn toàn miễn phí, không được mua bán dưới mọi hình thức",
+        descriptionHighlights: [
+            "locket.huyhoang.dev",
+            "sử dụng có trách nhiệm",
+            "điều khoản dịch vụ",
+            "không được mua bán dưới mọi hình thức"
+        ],
+        lastUpdateUid: "nonedns_legal_2026_11",
+        lastUpdateDate: 1794848400,
+        mode: "privacyPolicySheet",
+        promptInterval: 604800,
+        rejectTitle: "Để Sau"
+    })
+});
+
 // 1. FEATURE GATES, PAYWALL, CỜ GOLD
 Object.assign(obj.entries, {
     feature_gates: JSON.stringify({
@@ -87,8 +118,8 @@ Object.assign(obj.entries, {
     }),
     feature_discovery_popup_config: JSON.stringify({
         tag: "LOCKET GOLD ALL FEATURES", tag_gradient: true, tag_style: "gold_gradient",
-        title: "", layout_mode: "compact",
-        feature_set: [{ title: "", body: "Wishing you a pleasant experience", imageURL: "https://cdn.jsdelivr.net/gh/crdevu/e16f/assets/widget/zzonnya.png" }],
+        title: "Welcome To Locket Gold",
+        feature_set: [{ title: "github", body: "Wishing you a pleasant experience", imageURL: "https://cdn.jsdelivr.net/gh/crdevu/e16f/assets/widget/zzonnya.png" }],
         primary_button_title: "Xong", campaign: "locket_gold_welcome_v3",
         start_at: "2020-01-01T00:00:00", end_at: "2099-12-31T23:59:59", use_local_time_zone: true
     }),
@@ -395,7 +426,8 @@ Object.assign(obj.entries, {
                 { overlay_id: "caption:live", source: "local", caption: { type: "live" } },
                 { overlay_id: "caption:locket_count", source: "local", caption: { type: "locket_count" } },
                 { overlay_id: "caption:quote", source: "local", caption: { type: "quote" } },
-                { overlay_id: "caption:breaking_news", source: "local", caption: { type: "breaking_news" } }
+                { overlay_id: "caption:breaking_news", source: "local", caption: { type: "breaking_news" } },
+                { oberlay_id: "caption:link", source: "local", caption: { type: "link" } }
             ]
         },
         {
