@@ -271,20 +271,23 @@ Object.assign(obj.entries, {
     celebrity_inbox_limit: "999999999", celebrity_inbox_enabled: "true",
     celebrity_vip_qr_redemption_enabled: "true",
     friend_limit_geo_override: JSON.stringify({ experiments: {}, area_code_overrides: {} }),
+    
+    // --- FRIEND GRID UI CONFIG (Grid thay vì List) ---
     friend_grid_config: JSON.stringify({
-        presentation_mode: "always",
+        presentation_mode: "always", // Luôn luôn hiển thị dạng lưới
         add_friend_sheet_config: {
             presentation_mode: "contacts_enabled",
             suggestions: true,
-            subtitle_types: [
-                "already_on_locket",
-                "common_friends_count",
-                "recently_joined"
-            ]
+            subtitle_types: ["already_on_locket", "common_friends_count", "recently_joined"]
         }
     }),
+    history_friend_card_ui_variant: "grid", // Card bạn bè trong History cũng dùng Grid
+    rollcall_feed_suggestions_variant: "grid", // Gợi ý Rollcall dùng Grid
+    
+    // Cấu hình đếm Locket (Heart/Emoji) cho Friends Sheet
     friends_sheet_locket_count_config: JSON.stringify({ items: [ { threshold: 0, icon_name: "heart" }, { threshold: 1, icon_name: "heart.fill" }, { threshold: 10, emoji: "🤍" }, { threshold: 100, emoji: "💛" }, { threshold: 500, emoji: "❤🔥" }, { threshold: 1000, emoji: "🌟🫶🌟" }, { threshold: 2000, emoji: "✨💟✨" }, { threshold: 5000, emoji: "⚡😵💫⚡" }, { threshold: 10000, emoji: "✨⚡😱⚡✨" } ]}),
     friend_locket_count_config: JSON.stringify({ items: [ { threshold: 0, icon_name: "heart" }, { threshold: 1, icon_name: "heart.fill" }, { threshold: 10, emoji: "🤍" }, { threshold: 100, emoji: "💛" }, { threshold: 500, emoji: "❤🔥" }, { threshold: 1000, emoji: "✨💗✨" }, { threshold: 2000, emoji: "✨⭐✨" }, { threshold: 5000, emoji: "✨💎✨" }, { threshold: 10000, emoji: "✨🔐💛✨" } ]}),
+    
     new_friends_monitoring_enabled: "true", improved_friend_suggestions: "true",
     show_friend_suggestions_by_default: "true", emoji_friend_suggestions: "true",
     prompt_contact_permissions_on_search: "true",
